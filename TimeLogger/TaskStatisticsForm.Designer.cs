@@ -31,6 +31,13 @@
 			this.components = new System.ComponentModel.Container();
 			System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(TaskStatisticsForm));
 			this.dgv = new System.Windows.Forms.DataGridView();
+			this.groupNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+			this.descriptionDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+			this.startTimeDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+			this.endTimeDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+			this.taskDurationInHoursMinutesDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+			this.workDetailsDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+			this.taskLogItemBindingSource = new System.Windows.Forms.BindingSource(this.components);
 			this.comboDate = new System.Windows.Forms.ComboBox();
 			this.label1 = new System.Windows.Forms.Label();
 			this.bindingNavigator1 = new System.Windows.Forms.BindingNavigator(this.components);
@@ -45,8 +52,10 @@
 			this.bindingNavigatorSeparator2 = new System.Windows.Forms.ToolStripSeparator();
 			this.buttonDelete = new System.Windows.Forms.ToolStripButton();
 			this.buttonSave = new System.Windows.Forms.ToolStripButton();
-			this.btnToCsvAllDates = new System.Windows.Forms.ToolStripButton();
-			this.btnToCsv = new System.Windows.Forms.ToolStripButton();
+			this.toolStripDropDownButton = new System.Windows.Forms.ToolStripDropDownButton();
+			this.allDatesSortedByGroupsMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+			this.allDatesSortedByDateMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+			this.currentSelectionMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 			this.toolStripLabel1 = new System.Windows.Forms.ToolStripLabel();
 			this.comboAggregationType = new System.Windows.Forms.ToolStripComboBox();
 			this.toolStripLabel2 = new System.Windows.Forms.ToolStripLabel();
@@ -61,17 +70,10 @@
 			this.label5 = new System.Windows.Forms.Label();
 			this.comboTask = new System.Windows.Forms.ComboBox();
 			this.checkIncludeInactive = new System.Windows.Forms.CheckBox();
-			this.taskLogItemBindingSource = new System.Windows.Forms.BindingSource(this.components);
-			this.groupNameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-			this.descriptionDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-			this.startTimeDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-			this.endTimeDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-			this.taskDurationInHoursMinutesDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-			this.workDetailsDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
 			((System.ComponentModel.ISupportInitialize)(this.dgv)).BeginInit();
+			((System.ComponentModel.ISupportInitialize)(this.taskLogItemBindingSource)).BeginInit();
 			((System.ComponentModel.ISupportInitialize)(this.bindingNavigator1)).BeginInit();
 			this.bindingNavigator1.SuspendLayout();
-			((System.ComponentModel.ISupportInitialize)(this.taskLogItemBindingSource)).BeginInit();
 			this.SuspendLayout();
 			// 
 			// dgv
@@ -99,6 +101,64 @@
 			this.dgv.Size = new System.Drawing.Size(989, 417);
 			this.dgv.TabIndex = 0;
 			this.dgv.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgv_CellDoubleClick);
+			// 
+			// groupNameDataGridViewTextBoxColumn
+			// 
+			this.groupNameDataGridViewTextBoxColumn.DataPropertyName = "groupName";
+			this.groupNameDataGridViewTextBoxColumn.HeaderText = "groupName";
+			this.groupNameDataGridViewTextBoxColumn.MinimumWidth = 6;
+			this.groupNameDataGridViewTextBoxColumn.Name = "groupNameDataGridViewTextBoxColumn";
+			this.groupNameDataGridViewTextBoxColumn.ReadOnly = true;
+			this.groupNameDataGridViewTextBoxColumn.Width = 150;
+			// 
+			// descriptionDataGridViewTextBoxColumn
+			// 
+			this.descriptionDataGridViewTextBoxColumn.DataPropertyName = "description";
+			this.descriptionDataGridViewTextBoxColumn.HeaderText = "description";
+			this.descriptionDataGridViewTextBoxColumn.MinimumWidth = 6;
+			this.descriptionDataGridViewTextBoxColumn.Name = "descriptionDataGridViewTextBoxColumn";
+			this.descriptionDataGridViewTextBoxColumn.ReadOnly = true;
+			this.descriptionDataGridViewTextBoxColumn.Width = 200;
+			// 
+			// startTimeDataGridViewTextBoxColumn
+			// 
+			this.startTimeDataGridViewTextBoxColumn.DataPropertyName = "startTime";
+			this.startTimeDataGridViewTextBoxColumn.HeaderText = "startTime";
+			this.startTimeDataGridViewTextBoxColumn.MinimumWidth = 6;
+			this.startTimeDataGridViewTextBoxColumn.Name = "startTimeDataGridViewTextBoxColumn";
+			this.startTimeDataGridViewTextBoxColumn.ReadOnly = true;
+			this.startTimeDataGridViewTextBoxColumn.Width = 125;
+			// 
+			// endTimeDataGridViewTextBoxColumn
+			// 
+			this.endTimeDataGridViewTextBoxColumn.DataPropertyName = "endTime";
+			this.endTimeDataGridViewTextBoxColumn.HeaderText = "endTime";
+			this.endTimeDataGridViewTextBoxColumn.MinimumWidth = 6;
+			this.endTimeDataGridViewTextBoxColumn.Name = "endTimeDataGridViewTextBoxColumn";
+			this.endTimeDataGridViewTextBoxColumn.ReadOnly = true;
+			this.endTimeDataGridViewTextBoxColumn.Width = 125;
+			// 
+			// taskDurationInHoursMinutesDataGridViewTextBoxColumn
+			// 
+			this.taskDurationInHoursMinutesDataGridViewTextBoxColumn.DataPropertyName = "taskDurationInHoursMinutes";
+			this.taskDurationInHoursMinutesDataGridViewTextBoxColumn.HeaderText = "duration";
+			this.taskDurationInHoursMinutesDataGridViewTextBoxColumn.MinimumWidth = 6;
+			this.taskDurationInHoursMinutesDataGridViewTextBoxColumn.Name = "taskDurationInHoursMinutesDataGridViewTextBoxColumn";
+			this.taskDurationInHoursMinutesDataGridViewTextBoxColumn.ReadOnly = true;
+			this.taskDurationInHoursMinutesDataGridViewTextBoxColumn.Width = 125;
+			// 
+			// workDetailsDataGridViewTextBoxColumn
+			// 
+			this.workDetailsDataGridViewTextBoxColumn.DataPropertyName = "workDetails";
+			this.workDetailsDataGridViewTextBoxColumn.HeaderText = "workDetails (double click to edit)";
+			this.workDetailsDataGridViewTextBoxColumn.MinimumWidth = 6;
+			this.workDetailsDataGridViewTextBoxColumn.Name = "workDetailsDataGridViewTextBoxColumn";
+			this.workDetailsDataGridViewTextBoxColumn.ReadOnly = true;
+			this.workDetailsDataGridViewTextBoxColumn.Width = 250;
+			// 
+			// taskLogItemBindingSource
+			// 
+			this.taskLogItemBindingSource.DataSource = typeof(TimeLogger.TaskLogItem);
 			// 
 			// comboDate
 			// 
@@ -138,8 +198,7 @@
             this.bindingNavigatorSeparator2,
             this.buttonDelete,
             this.buttonSave,
-            this.btnToCsvAllDates,
-            this.btnToCsv,
+            this.toolStripDropDownButton,
             this.toolStripLabel1,
             this.comboAggregationType,
             this.toolStripLabel2,
@@ -245,25 +304,39 @@
 			this.buttonSave.Text = "Save changes";
 			this.buttonSave.Click += new System.EventHandler(this.buttonSave_Click);
 			// 
-			// btnToCsvAllDates
+			// toolStripDropDownButton
 			// 
-			this.btnToCsvAllDates.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-			this.btnToCsvAllDates.Image = global::TimeLogger.Properties.Resources.ResultToCSVAggregate_16x;
-			this.btnToCsvAllDates.ImageTransparentColor = System.Drawing.Color.Magenta;
-			this.btnToCsvAllDates.Name = "btnToCsvAllDates";
-			this.btnToCsvAllDates.Size = new System.Drawing.Size(24, 24);
-			this.btnToCsvAllDates.Text = "Export to csv all dates";
-			this.btnToCsvAllDates.Click += new System.EventHandler(this.btnToCsvAllDates_Click);
+			this.toolStripDropDownButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+			this.toolStripDropDownButton.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.allDatesSortedByGroupsMenuItem,
+            this.allDatesSortedByDateMenuItem,
+            this.currentSelectionMenuItem});
+			this.toolStripDropDownButton.Image = global::TimeLogger.Properties.Resources.ASX_TableToFile_blue_16x;
+			this.toolStripDropDownButton.ImageTransparentColor = System.Drawing.Color.Magenta;
+			this.toolStripDropDownButton.Name = "toolStripDropDownButton";
+			this.toolStripDropDownButton.Size = new System.Drawing.Size(33, 24);
+			this.toolStripDropDownButton.Text = "Save to csv";
 			// 
-			// btnToCsv
+			// allDatesSortedByGroupsMenuItem
 			// 
-			this.btnToCsv.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-			this.btnToCsv.Image = global::TimeLogger.Properties.Resources.ResultToCSV_16x;
-			this.btnToCsv.ImageTransparentColor = System.Drawing.Color.Magenta;
-			this.btnToCsv.Name = "btnToCsv";
-			this.btnToCsv.Size = new System.Drawing.Size(24, 24);
-			this.btnToCsv.Text = "Export to csv selected date";
-			this.btnToCsv.Click += new System.EventHandler(this.btnToCsv_Click);
+			this.allDatesSortedByGroupsMenuItem.Name = "allDatesSortedByGroupsMenuItem";
+			this.allDatesSortedByGroupsMenuItem.Size = new System.Drawing.Size(211, 22);
+			this.allDatesSortedByGroupsMenuItem.Text = "All dates sorted by groups";
+			this.allDatesSortedByGroupsMenuItem.Click += new System.EventHandler(this.allDatesSortedByGroupsMenuItem_Click);
+			// 
+			// allDatesSortedByDateMenuItem
+			// 
+			this.allDatesSortedByDateMenuItem.Name = "allDatesSortedByDateMenuItem";
+			this.allDatesSortedByDateMenuItem.Size = new System.Drawing.Size(211, 22);
+			this.allDatesSortedByDateMenuItem.Text = "All dates sorted by date";
+			this.allDatesSortedByDateMenuItem.Click += new System.EventHandler(this.allDatesSortedByDateMenuItem_Click);
+			// 
+			// currentSelectionMenuItem
+			// 
+			this.currentSelectionMenuItem.Name = "currentSelectionMenuItem";
+			this.currentSelectionMenuItem.Size = new System.Drawing.Size(211, 22);
+			this.currentSelectionMenuItem.Text = "Current selection";
+			this.currentSelectionMenuItem.Click += new System.EventHandler(this.currentSelectionMenuItem_Click);
 			// 
 			// toolStripLabel1
 			// 
@@ -379,64 +452,6 @@
 			this.checkIncludeInactive.UseVisualStyleBackColor = true;
 			this.checkIncludeInactive.CheckedChanged += new System.EventHandler(this.checkIncludeInactive_CheckedChanged);
 			// 
-			// taskLogItemBindingSource
-			// 
-			this.taskLogItemBindingSource.DataSource = typeof(TimeLogger.TaskLogItem);
-			// 
-			// groupNameDataGridViewTextBoxColumn
-			// 
-			this.groupNameDataGridViewTextBoxColumn.DataPropertyName = "groupName";
-			this.groupNameDataGridViewTextBoxColumn.HeaderText = "groupName";
-			this.groupNameDataGridViewTextBoxColumn.MinimumWidth = 6;
-			this.groupNameDataGridViewTextBoxColumn.Name = "groupNameDataGridViewTextBoxColumn";
-			this.groupNameDataGridViewTextBoxColumn.ReadOnly = true;
-			this.groupNameDataGridViewTextBoxColumn.Width = 150;
-			// 
-			// descriptionDataGridViewTextBoxColumn
-			// 
-			this.descriptionDataGridViewTextBoxColumn.DataPropertyName = "description";
-			this.descriptionDataGridViewTextBoxColumn.HeaderText = "description";
-			this.descriptionDataGridViewTextBoxColumn.MinimumWidth = 6;
-			this.descriptionDataGridViewTextBoxColumn.Name = "descriptionDataGridViewTextBoxColumn";
-			this.descriptionDataGridViewTextBoxColumn.ReadOnly = true;
-			this.descriptionDataGridViewTextBoxColumn.Width = 200;
-			// 
-			// startTimeDataGridViewTextBoxColumn
-			// 
-			this.startTimeDataGridViewTextBoxColumn.DataPropertyName = "startTime";
-			this.startTimeDataGridViewTextBoxColumn.HeaderText = "startTime";
-			this.startTimeDataGridViewTextBoxColumn.MinimumWidth = 6;
-			this.startTimeDataGridViewTextBoxColumn.Name = "startTimeDataGridViewTextBoxColumn";
-			this.startTimeDataGridViewTextBoxColumn.ReadOnly = true;
-			this.startTimeDataGridViewTextBoxColumn.Width = 125;
-			// 
-			// endTimeDataGridViewTextBoxColumn
-			// 
-			this.endTimeDataGridViewTextBoxColumn.DataPropertyName = "endTime";
-			this.endTimeDataGridViewTextBoxColumn.HeaderText = "endTime";
-			this.endTimeDataGridViewTextBoxColumn.MinimumWidth = 6;
-			this.endTimeDataGridViewTextBoxColumn.Name = "endTimeDataGridViewTextBoxColumn";
-			this.endTimeDataGridViewTextBoxColumn.ReadOnly = true;
-			this.endTimeDataGridViewTextBoxColumn.Width = 125;
-			// 
-			// taskDurationInHoursMinutesDataGridViewTextBoxColumn
-			// 
-			this.taskDurationInHoursMinutesDataGridViewTextBoxColumn.DataPropertyName = "taskDurationInHoursMinutes";
-			this.taskDurationInHoursMinutesDataGridViewTextBoxColumn.HeaderText = "duration";
-			this.taskDurationInHoursMinutesDataGridViewTextBoxColumn.MinimumWidth = 6;
-			this.taskDurationInHoursMinutesDataGridViewTextBoxColumn.Name = "taskDurationInHoursMinutesDataGridViewTextBoxColumn";
-			this.taskDurationInHoursMinutesDataGridViewTextBoxColumn.ReadOnly = true;
-			this.taskDurationInHoursMinutesDataGridViewTextBoxColumn.Width = 125;
-			// 
-			// workDetailsDataGridViewTextBoxColumn
-			// 
-			this.workDetailsDataGridViewTextBoxColumn.DataPropertyName = "workDetails";
-			this.workDetailsDataGridViewTextBoxColumn.HeaderText = "workDetails (double click to edit)";
-			this.workDetailsDataGridViewTextBoxColumn.MinimumWidth = 6;
-			this.workDetailsDataGridViewTextBoxColumn.Name = "workDetailsDataGridViewTextBoxColumn";
-			this.workDetailsDataGridViewTextBoxColumn.ReadOnly = true;
-			this.workDetailsDataGridViewTextBoxColumn.Width = 250;
-			// 
 			// TaskStatisticsForm
 			// 
 			this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -458,10 +473,10 @@
 			this.Text = "Task Statistics";
 			this.Load += new System.EventHandler(this.TaskStatisticsForm_Load);
 			((System.ComponentModel.ISupportInitialize)(this.dgv)).EndInit();
+			((System.ComponentModel.ISupportInitialize)(this.taskLogItemBindingSource)).EndInit();
 			((System.ComponentModel.ISupportInitialize)(this.bindingNavigator1)).EndInit();
 			this.bindingNavigator1.ResumeLayout(false);
 			this.bindingNavigator1.PerformLayout();
-			((System.ComponentModel.ISupportInitialize)(this.taskLogItemBindingSource)).EndInit();
 			this.ResumeLayout(false);
 			this.PerformLayout();
 
@@ -484,7 +499,6 @@
 		private System.Windows.Forms.ToolStripSeparator bindingNavigatorSeparator2;
 		private System.Windows.Forms.ToolStripButton buttonDelete;
 		private System.Windows.Forms.ToolStripButton buttonSave;
-		private System.Windows.Forms.ToolStripButton btnToCsv;
 		private System.Windows.Forms.ComboBox comboGroup;
 		private System.Windows.Forms.Label label2;
 		private System.Windows.Forms.BindingSource taskLogItemBindingSource;
@@ -497,7 +511,6 @@
 		private System.Windows.Forms.DataGridViewTextBoxColumn endTimeDataGridViewTextBoxColumn;
 		private System.Windows.Forms.DataGridViewTextBoxColumn taskDurationInHoursMinutesDataGridViewTextBoxColumn;
 		private System.Windows.Forms.DataGridViewTextBoxColumn workDetailsDataGridViewTextBoxColumn;
-		private System.Windows.Forms.ToolStripButton btnToCsvAllDates;
 		private System.Windows.Forms.ToolStripLabel toolStripLabelTimeLoggedOnDate;
 		private System.Windows.Forms.Label label5;
 		private System.Windows.Forms.ComboBox comboTask;
@@ -507,5 +520,9 @@
 		private System.Windows.Forms.ToolStripLabel toolStripLabelTimeLoggedAggregate;
 		private System.Windows.Forms.ToolStripLabel toolStripLabel3;
 		private System.Windows.Forms.CheckBox checkIncludeInactive;
+		private System.Windows.Forms.ToolStripDropDownButton toolStripDropDownButton;
+		private System.Windows.Forms.ToolStripMenuItem allDatesSortedByGroupsMenuItem;
+		private System.Windows.Forms.ToolStripMenuItem allDatesSortedByDateMenuItem;
+		private System.Windows.Forms.ToolStripMenuItem currentSelectionMenuItem;
 	}
 }

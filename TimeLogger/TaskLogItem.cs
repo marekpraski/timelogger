@@ -42,6 +42,11 @@ namespace TimeLogger
 		public int taskDurationInMinutes { get => getTimeInMinutes(); }
 
 		/// <summary>
+		/// czas w minutach po agregacji; internal, żeby nie pojawił się jako kolumna w datagridzie
+		/// </summary>
+		internal int aggregatedTimeInMinutes { get => this.timeInMinutes; }
+
+		/// <summary>
 		/// czas zadania w formacie hh:mm
 		/// </summary>
 		public string taskDurationInHoursMinutes { get => getHoursMinutes(); }
@@ -199,7 +204,12 @@ namespace TimeLogger
 				minutesTotal = this.timeInMinutes;
 			else
 				minutesTotal = Convert.ToInt32(endDateTime.Subtract(startDateTime).TotalMinutes);
-			
+
+			return formatHoursMinutes(minutesTotal);
+		}
+
+		internal static string formatHoursMinutes(int minutesTotal)
+		{
 			int hours = minutesTotal / 60;
 			if (hours == 0)
 				return minutesTotal + " min";

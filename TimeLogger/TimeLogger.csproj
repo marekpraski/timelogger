@@ -147,6 +147,9 @@
     <None Include="Resources\ResultToCSV_16x.png" />
     <None Include="Resources\ResultToCSVAggregate_16x.png" />
     <None Include="Resources\delete.png" />
+    <None Include="Resources\ASX_TableToFile_blue_16x.png" />
+    <None Include="Resources\ExportFile_16x.png" />
+    <None Include="Resources\TableToFile_16x.png" />
     <Content Include="time_icon.ico" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

@@ -156,10 +156,25 @@ namespace TimeLogger
 		/// </summary>
 		private void loadComboDates(List<string> dates)
 		{
-			string selected = comboDate.Text;
 			List<string> sorted = dates.OrderByDescending(i => i).ToList();
 			if (sorted.Count == 0)
-				return;
+				clearComboDates(sorted);
+			else
+				selectComboDate(sorted);
+		}
+
+		/// <summary>
+		/// brak dat spełniających filtr - czyści kombo dat i datagrid, żeby nie zostały dane z poprzedniego filtra
+		/// </summary>
+		private void clearComboDates(List<string> emptyDates)
+		{
+			comboDate.DataSource = emptyDates;
+			loadDgv();
+		}
+
+		private void selectComboDate(List<string> sorted)
+		{
+			string selected = comboDate.Text;
 			comboDate.DataSource = sorted;	//ustawia datę na pierwszą z góry
 			int index = comboDate.FindStringExact(selected);   //a ja przy zmianie grupy chcę uzyskać dane dla tej grupy przy już wybranej dacie
 			comboDate.SelectedIndex = index < 0 ? 0 : index;	//chociaż powoduje to przeładowanie datagrida
@@ -248,15 +263,7 @@ namespace TimeLogger
 		private void comboTask_SelectedIndexChanged(object sender, EventArgs e)
 		{
 			setActiveFilter();
-			if (this.activeFilter == FilterType.NetGroupTask || 
-				this.activeFilter == FilterType.NetGroup || 
-				this.activeFilter == FilterType.NetGroupTaskYearmonth ||
-				this.activeFilter == FilterType.AggregatedDayGroup ||
-				this.activeFilter == FilterType.AggregatedDayGroupTask ||
-				this.activeFilter == FilterType.AggregatedDayGroupTaskYearmonth ||
-				this.activeFilter == FilterType.AggregatedMonthGroupTask
-				)
-				fillComboDate();  //datagrida ładuje w zdarzeniu zmiany daty
+			fillComboDate();  //datagrida ładuje w zdarzeniu zmiany daty
 		} 
 		#endregion
 
@@ -269,13 +276,7 @@ namespace TimeLogger
 		private void comboYearMonth_SelectedIndexChanged(object sender, EventArgs e)
 		{
 			setActiveFilter();
-			if (this.activeFilter == FilterType.NetGroupYearmonth ||
-				this.activeFilter == FilterType.NetGroupTaskYearmonth ||
-				this.activeFilter == FilterType.AggregatedDayYearmonth ||
-				this.activeFilter == FilterType.AggregatedDayGroupYearmonth ||
-				this.activeFilter == FilterType.AggregatedDayGroupTaskYearmonth
-				)
-				fillComboDate();
+			fillComboDate();
 		}
 		#endregion
 
@@ -286,11 +287,11 @@ namespace TimeLogger
 
 			if (comboAggregationType.Text.Contains("net"))
 			{
-				btnToCsv.Enabled = false;
+				toolStripDropDownButton.Enabled = false;
 				comboGroup.SelectedIndex = 0;
 			}
 			else
-				btnToCsv.Enabled = true;
+				toolStripDropDownButton.Enabled = true;
 
 			fillComboDate();  //datagrida ładuje w zdarzeniu zmiany daty
 		}
@@ -525,7 +526,7 @@ namespace TimeLogger
 		private List<TaskLogItem> getFilteredTaskLogs(Dictionary<string, List<TaskLogItem>> items)
 		{
 			if (String.IsNullOrEmpty(comboDate.Text))
-				return null;
+				return new List<TaskLogItem>();
 			if (comboGroup.SelectedIndex < 1)
 				return items[comboDate.Text];
 			
@@ -606,7 +607,7 @@ namespace TimeLogger
 		private List<TaskLogItem> getAggregatedTasks(Dictionary<string, List<TaskLogItem>> itemsDict, string date)
 		{
 			if (String.IsNullOrEmpty(date))
-				return null;
+				return new List<TaskLogItem>();
 
 			List<TaskLogItem> itemsOnSelectedDate = itemsDict[date];
 			Dictionary<string, List<TaskLogItem>> grouped = groupLogsOnGroupTask(itemsOnSelectedDate);
@@ -752,6 +753,8 @@ namespace TimeLogger
 		private void buttonDelete_Click(object sender, EventArgs e)
 		{
 			TaskLogItem item = taskLogItemBindingSource.Current as TaskLogItem;
+			if (item == null)
+				return;
 			int index = taskLogItemBindingSource.IndexOf(item);
 			this.detailedLogsGroupedByDay[comboDate.Text].Remove(item);
 			taskLogItemBindingSource.ResetBindings(true);
@@ -771,9 +774,23 @@ namespace TimeLogger
 			this.DialogResult = DialogResult.OK;
 		}
 
-		private void btnToCsv_Click(object sender, EventArgs e)
+		private void currentSelectionMenuItem_Click(object sender, EventArgs e)
+		{
+			if (comboDate.Items.Count == 0)  //pusta lista dat oznacza brak danych dla wybranego filtra
+				showNoDataMessage();
+			else
+				exportSelectedDate();
+		}
+
+		private void exportSelectedDate()
 		{
 			string fileName = getFileName();
+			if (!String.IsNullOrEmpty(fileName))  //pusta nazwa oznacza anulowanie okna zapisu
+				saveSelectedDateToCsv(fileName);
+		}
+
+		private void saveSelectedDateToCsv(string fileName)
+		{
 			if (comboAggregationType.Text.Contains("daily"))
 				new TaskLogManager(fileName).saveTaskLogs(LogType.AggregatedDaily, getAggregatedLogsPerGroup(this.detailedLogsGroupedByDay, comboDate.Text));
 			else if (comboAggregationType.Text.Contains("monthly"))
@@ -782,15 +799,34 @@ namespace TimeLogger
 			MessageBox.Show("Saved");
 		}
 
-		private void btnToCsvAllDates_Click(object sender, EventArgs e)
+		private void allDatesSortedByGroupsMenuItem_Click(object sender, EventArgs e)
+		{
+			if (comboDate.Items.Count == 0)  //pusta lista dat oznacza brak danych dla wybranego filtra
+				showNoDataMessage();
+			else
+				exportAllDates();
+		}
+
+		private void exportAllDates()
 		{
 			string fileName = getFileName();
+			if (!String.IsNullOrEmpty(fileName))  //pusta nazwa oznacza anulowanie okna zapisu
+				saveAllDatesToCsv(fileName);
+		}
+
+		private void saveAllDatesToCsv(string fileName)
+		{
 			if (comboAggregationType.Text.Contains("daily"))
 				new TaskLogManager(fileName).saveTaskLogs(LogType.AggregatedDaily, getAggregatedLog(this.detailedLogsGroupedByDay));
 			else if (comboAggregationType.Text.Contains("monthly"))
 				new TaskLogManager(fileName).saveTaskLogs(LogType.AggregatedMonthly, getAggregatedLog(this.detailedLogsGroupedByMonth));
 
 			MessageBox.Show("Saved");
+		}
+
+		private void showNoDataMessage()
+		{
+			MessageBox.Show("No data to save");
 		}
 
 		private string getFileName()
@@ -800,6 +836,31 @@ namespace TimeLogger
 			if (fd.ShowDialog() == DialogResult.OK)
 				return fd.FileName;
 			return "";
+		}
+
+		private void allDatesSortedByDateMenuItem_Click(object sender, EventArgs e)
+		{
+			if (comboDate.Items.Count == 0)  //pusta lista dat oznacza brak danych dla wybranego filtra
+				showNoDataMessage();
+			else
+				exportAllDatesSortedByDate();
+		}
+
+		private void exportAllDatesSortedByDate()
+		{
+			string fileName = getFileName();
+			if (!String.IsNullOrEmpty(fileName))  //pusta nazwa oznacza anulowanie okna zapisu
+				saveAllDatesSortedByDateToCsv(fileName);
+		}
+
+		private void saveAllDatesSortedByDateToCsv(string fileName)
+		{
+			if (comboAggregationType.Text.Contains("daily"))
+				new TaskLogManager(fileName).saveTaskLogsSortedByDate(LogType.AggregatedDaily, getAggregatedLog(this.detailedLogsGroupedByDay));
+			else if (comboAggregationType.Text.Contains("monthly"))
+				new TaskLogManager(fileName).saveTaskLogsSortedByDate(LogType.AggregatedMonthly, getAggregatedLog(this.detailedLogsGroupedByMonth));
+
+			MessageBox.Show("Saved");
 		}
 
 		#endregion
