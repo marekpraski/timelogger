@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Text;
 
 namespace TimeLogger
 {
@@ -46,7 +47,17 @@ namespace TimeLogger
 
 		internal void saveGroups(List<string> groupLines)
 		{
-			File.WriteAllLines(groupsFileName, groupLines);
+			SafeFileWriter.writeWithBackup(groupsFileName, joinLines(groupLines));
+		}
+
+		private string joinLines(List<string> lines)
+		{
+			StringBuilder sb = new StringBuilder();
+			for (int i = 0; i < lines.Count; i++)
+			{
+				sb.AppendLine(lines[i]);
+			}
+			return sb.ToString();
 		}
 
 		internal bool isTaskGroupActive(TaskDefinitionItem item)

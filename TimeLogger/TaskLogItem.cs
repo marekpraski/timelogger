@@ -85,18 +85,28 @@ namespace TimeLogger
 		}
 
 		/// <summary>
+		/// średnik rozdziela pola w plikach, więc w zapisywanym tekście zamieniam go na przecinek
+		/// </summary>
+		internal static string replaceSeparators(string text)
+		{
+			if (text == null)
+				return "";
+			return text.Replace(';', ',');
+		}
+
+		/// <summary>
 		/// "id;description;date;startTime;endTime;groupName;details;timeInMinutes"
 		/// </summary>
 		public string toStringDetailed()
         {
             StringBuilder sb = new StringBuilder();
             sb.Append(id); sb.Append(";");
-            sb.Append(description); sb.Append(";");
+            sb.Append(replaceSeparators(description)); sb.Append(";");
             sb.Append(date); sb.Append(";");
             sb.Append(startDateTime.ToString()); sb.Append(";");
             sb.Append(endDateTime.ToString()); sb.Append(";");
-			sb.Append(groupName); sb.Append(";");
-			sb.Append(workDetails); sb.Append(";");
+			sb.Append(replaceSeparators(groupName)); sb.Append(";");
+			sb.Append(replaceSeparators(workDetails)); sb.Append(";");
 			sb.Append(taskDurationInMinutes);
 			return sb.ToString();
         }
@@ -109,11 +119,11 @@ namespace TimeLogger
 			StringBuilder sb = new StringBuilder();
 			sb.Append(id); sb.Append(";");
 			appendDate(sb, logType);			
-			sb.Append(groupName); sb.Append(";");
-			sb.Append(description); sb.Append(";");
+			sb.Append(replaceSeparators(groupName)); sb.Append(";");
+			sb.Append(replaceSeparators(description)); sb.Append(";");
 			sb.Append(getHoursMinutes()); sb.Append(";");
 			sb.Append(timeInMinutes); sb.Append(";");
-			sb.Append(workDetails);
+			sb.Append(replaceSeparators(workDetails));
 			return sb.ToString();
 		}
 

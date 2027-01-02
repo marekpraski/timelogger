@@ -87,7 +87,7 @@
 			// 
 			// comboWorkDetails
 			// 
-			this.comboWorkDetails.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
+			this.comboWorkDetails.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.None;
 			this.comboWorkDetails.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
 			this.comboWorkDetails.FormattingEnabled = true;
 			this.comboWorkDetails.Location = new System.Drawing.Point(12, 44);

@@ -33,7 +33,7 @@ namespace TimeLogger
 
 		public string toString()
 		{
-			return this.name + ";" + boolToString(this.isActive);
+			return TaskLogItem.replaceSeparators(this.name) + ";" + boolToString(this.isActive);
 		}
 
 		private bool stringToBool(string boolAsString)

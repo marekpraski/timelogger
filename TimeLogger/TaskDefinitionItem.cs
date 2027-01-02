@@ -41,9 +41,9 @@ namespace TimeLogger
 		{
 			StringBuilder sb = new StringBuilder();
 			sb.Append(id); sb.Append(";");
-			sb.Append(description); sb.Append(";");
+			sb.Append(TaskLogItem.replaceSeparators(description)); sb.Append(";");
 			sb.Append(isActive ? "1" : "0"); sb.Append(";");
-			sb.Append(groupName);
+			sb.Append(TaskLogItem.replaceSeparators(groupName));
 			sb.Append(getWorkDetails());
 			return sb.ToString();
 		}
@@ -55,7 +55,7 @@ namespace TimeLogger
 			StringBuilder sb = new StringBuilder();
 			for (int i = 0; i < this.workDetails.Count; i++)
 			{
-				sb.Append(";"); sb.Append(this.workDetails[i].description);
+				sb.Append(";"); sb.Append(TaskLogItem.replaceSeparators(this.workDetails[i].description));
 			}
 			return sb.ToString();
 		}

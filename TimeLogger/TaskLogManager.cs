@@ -72,7 +72,15 @@ namespace TimeLogger
 
 		private void writeCsvFile(LogType logType, StringBuilder sb)
 		{
-			File.WriteAllText(getLogFileName(logType), sb.ToString());
+			if (logType == LogType.Detailed)
+				SafeFileWriter.writeWithBackup(this.tasksFileName, sb.ToString());
+			else
+				writeReport(getLogFileName(logType), sb.ToString());
+		}
+
+		private void writeReport(string fileName, string content)
+		{
+			File.WriteAllText(fileName, content);
 		}
 
 		/// <summary>

@@ -62,7 +62,7 @@ namespace TimeLogger
 			{
 				sb.AppendLine(taskDefinitionsAll[i].toString());
 			}
-			File.WriteAllText(dictFileName, sb.ToString());
+			SafeFileWriter.writeWithBackup(dictFileName, sb.ToString());
 		}
 
 		internal List<WorkDetailsItem> getWorkDetails(TaskDefinitionItem taskLogItem)
